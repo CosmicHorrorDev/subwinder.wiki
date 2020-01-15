@@ -38,9 +38,10 @@ This module contains an enum `LangFormat` and the global objects `lang_2s`, `lan
 
 ```python
 from subwinder.lang import LangFormat, lang_2s, lang_3s, lang_longs
-from subwinder.lang import _Lang  # Considered private, only used here for demonstration
+# This is considered private, only used here for demonstration purposes
+from subwinder.lang import _Lang
 
-assert _Lang == type(lang_2s)
+assert type(lang_2s) == _Lang
 ```
 
 #### `.convert(lang, to_format)`
@@ -48,9 +49,9 @@ assert _Lang == type(lang_2s)
 Converts the provided `lang` from the global object's format to the provided `to_format`.
 
 ```python
-assert "eng" == lang_2s.convert("en", LangFormat.LANG_3)
-assert "English" == lang_3s.convert("eng", LangFormat.LANG_LONG)
-assert "en" == lang_longs.convert("English", LangFormat.LANG_2)
+assert lang_2s.convert("en", LangFormat.LANG_3) == "eng"
+assert lang_3s.convert("eng", LangFormat.LANG_LONG) == "English"
+assert lang_longs.convert("English", LangFormat.LANG_2) == "en"
 ```
 
 #### `<lang> in lang_2s` (`.__contains__(<lang>)`)
@@ -68,9 +69,9 @@ assert "English" in lang_longs
 Returns the value stored at `<index>` location in either `lang_2s`, `lang_3`, or `lang_longs`.
 
 ```python
-assert "ab" == lang_2s[0]
-assert "afr" == lang_3s[1]
-assert "Vietnamese" == lang_longs[-1]
+assert lang_2s[0] == "ab"
+assert lang_3s[1] == "afr"
+assert lang_longs[-1] == "Vietnamese"
 ```
 
 #### `iter(lang_longs)` (`.__iter__()`)
@@ -91,5 +92,5 @@ for lang in lang_longs:
 #### `len(lang_2s)` (`.__len__()`)
 
 ```python
-assert 88 == len(lang_2s)
+assert len(lang_2s) == 88
 ```
