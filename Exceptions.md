@@ -20,7 +20,7 @@ from subwinder.exceptions import (
 
 #### `SubWinderError`
 
-This is the base exception that all the other custom exceptions are derived from. It's honestly just used when either something violates an assumption I made about the API or when the API returns a status code that I have no idea how it was raised. All of these places point back to raising an issue at this repo to be addressed though to try and fix any problems I missed.
+This is the base exception that all the other custom exceptions are derived from. It's honestly just used when either something violates an assumption I made about the API or when the API returns a status code that I have no idea why it was raised. All of these places point back to raising an issue at this repo to be addressed though to try and fix any problems I missed.
 
 #### `SubAuthError`
 
