@@ -67,6 +67,7 @@ Tries to guess the movies or TV series that match the each of the `queries` stri
 def custom_guess_media_ranking(results, query, guess_key="BestGuess"):
     return results[guess_key]
 
+
 guesses = asw.get_comments(
     queries=["matrix reloaded", "aliens", "jojo rabbit"],
     ranking_func=custom_guess_media_ranking,
