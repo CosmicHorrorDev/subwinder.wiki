@@ -24,7 +24,29 @@ from subwinder.info import (
 
 #### `build_media_info(data, dirname, filename)`
 
-TODO: list params and return type and example
+This function is used to automatically create the correct `MediaInfo` object from `data`. This of course requires the information for the correct `MediaInfo` to be built.
+
+```python
+movie = build_media_info(
+    {
+        "IDMovieIMDB": "0090605",
+        "MovieName": "Aliens",
+        "MovieYear": "1986",
+        "MovieKind": "movie",
+    }
+)
+assert type(movie) == MovieInfo
+
+tv_series = build_media_info(
+    {
+        "IDMovieIMDB": "0813715",
+        "MovieName": "Heros",
+        "MovieYear": "2006",
+        "MovieKind": "tv series",
+    }
+)
+assert type(tv_series) == TvSeriesInfo
+```
 
 #### `UserInfo`
 
@@ -43,7 +65,7 @@ Contains more thorough information on a user.
 | :---: | :---: | :--- |
 | `downloads` | `int` | The total number of subtitles downloaded by the user |
 | `preferred_langauges` | `list<str>` | List of the preferred languages in the 2 letter format |
-| `rank` | `str` | The opensubtitles rank of the user|
+| `rank` | `str` | The opensubtitles rank of the user |
 | `uploads` | `int` | The total number of subtitles uploaded by the user |
 | `web_languages` | `str` | The 2 letter language code used for the user on the website |
 
@@ -94,6 +116,12 @@ An episode belonging to a tv series, much like `TvSeriesInfo`, but with a season
 
 This `classmethod` provides the ability to create an `EpisodeInfo` from an existing `TvSeriesInfo`. This can be used when the API returns a `TvSeriesInfo` and you would like to use a method that requires a `EpisodeInfo` instead such as `AuthSubWinder`'s `search_subtitles` method. This information could be entered manually or found using something like a regex on the filename.
 
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `tv_series` | `TvSeriesInfo` | The TV Series that this episode belongs to |
+| `season` | `int` | The season number for this episode |
+| `episode` | `int` | The episode number for this episode |
+
 ```python
 # Let's assume we know we want to search for subtitles for the S01E02 of
 # `tv_series`
@@ -120,6 +148,63 @@ episode = EpisodeInfo.from_tv_series(tv_series, 1, 2)
 
 This module just contains the `Subtitles` and `Media` classes used to create objects from local files.
 
+```python
+from subwinder.media import Media, Subtitles
+```
+
+#### `Subtitles`
+
+This class honestly seems useless at his point, if I get anything about it figured out then I'll update this.
+
+#### `Media`
+
+This class is used to get the `special_hash` and filesize of a media file which is useful for searching for subtitles using an exact file match.
+
+| Member | Type | Description |
+| :---: | :---: | :--- |
+| `dirname` | `str` or `None` | Optional directory of the local media file |
+| `filename` | `str` or `None` | Optional file name of the local media file |
+| `hash` | `str` | The hexadecimal `special_hash` of the media |
+| `size` | `int` | The size of the media in bytes |
+
+##### Initialization
+
+_Note: `hash` and `size` are just stored directly_
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `filepath` | `str` or `None` | (Default `None`) Optional path to the local media file |
+| `hash` | `str` | _Refer to member_ |
+| `size` | `int` | _Refer to member_ |
+
+##### `.from_file(filepath)`
+
+This `classmethod` makes it easy to build a `Media` object directly from a local file using the file's `filepath`.
+
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `filepath` | `str` | Optional path to the local media file |
+
+```python
+movie = Media.from_file("/path/to/move.mp4")
+```
+
 ### `subwinder.results` module
 
 This module just contains the `SearchResult` class and should likely just be merged into `subwinder.info`
+
+```python
+from subwinder.results import SearchResult
+```
+
+#### `SearchResult`
+
+This class represents a result returned by `AuthSubWinder`'s `search_subtitles` method.
+
+| Member | Type | Description |
+| :---: | :---: | :--- |
+| `author` | `UserInfo` or `None` | Optional author who uploaded the subtitles |
+| `media` | `MovieInfo` or `EpisodeInfo` | The media these subtitles are for |
+| `subtitles` | `SubtitlesInfo` | The object representing information about these subtitles |
+| `upload_date` | `datetime.datetime` | The date the subtitles were uploaded |
