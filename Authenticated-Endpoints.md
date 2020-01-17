@@ -80,7 +80,7 @@ result_comments = asw.get_comments(search_results)
 for result, comments in zip(search_results, result_comments):
     print(f"{result.media.name} Comments:")
     for comment in comments:
-        print(f"{comment.author.nickname}: {comment.text}")
+        print(f"{comment.author.name}: {comment.text}")
 ```
 
 ### `.guess_media(queries, ranking_func, **rank_params)`

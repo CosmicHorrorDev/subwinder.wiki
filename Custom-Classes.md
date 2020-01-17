@@ -76,7 +76,7 @@ assert type(tv_series) == TvSeriesInfo
 | Member | Type | Description |
 | :---: | :---: | :--- |
 | `id` | `str` | The user's unique id provided by opensubtitles |
-| `nickname` | `str` | The name of the user |
+| `name` | `str` | The name of the user |
 
 ### `FullUserInfo` derived from `UserInfo`
 
