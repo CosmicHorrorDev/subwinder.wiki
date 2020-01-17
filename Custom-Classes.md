@@ -4,6 +4,27 @@
 
 This consists of the classes defined in the `subwinder.info`, `subwinder.media`, and `subwinder.results` modules.
 
+### Table of Contents
+
+* [`subwinder.info` module](#subwinderinfo-module)
+    * [`build_media_info()`](#build_media_infodata-dirname-filename)
+    * [`UserInfo`](#userinfo)
+    * [`FullUserInfo`](#fulluserinfo)
+    * [`Comment`](#comment)
+    * [`MediaInfo`](#mediainfo)
+    * [`MovieInfo`](#movieinfo)
+    * [`TvSeriesInfo`](#tvseriesinfo)
+    * [`EpisodeInfo`](#episodeinfo)
+        * [`.from_tv_series()`](#from_tv_seriestv_series-season-episode)
+    * [`SubtitlesInfo`](#subtitlesinfo)
+* [`subwinder.media` module](#subwindermedia-module)
+    * [`Subtitles`](#subtitles)
+    * [`Media`](#media)
+        * [Initialization](#initialization)
+        * [`.from_file()`](#from_filefilepath)
+* [`subwinder.results` module](#subwinderresults-module)
+    * [`SearchResult`](#searchresult)
+
 ### `subwinder.info` module
 
 This module contains a number of info classes used by the API as well as a helper function to handle building the correct `MediaInfo` derivative automatically.
