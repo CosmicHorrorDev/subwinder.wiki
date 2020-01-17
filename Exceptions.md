@@ -1,8 +1,19 @@
-## Exceptions
+# Exceptions
 
 All the custom exceptions used by used by the library are in the `subwinder.exceptions` module.
 
-### `subwinder.exceptions` module
+## Table of Contents
+
+* [`subwinder.exceptions` module](#subwinderexceptions-module)
+    * [`SubWinderError`](#subwindererror)
+    * [`SubAuthError`](#subautherror)
+    * [`SubDownloadError`](#subdownloaderror)
+    * [`SubHashError`](#subhasherror)
+    * [`SubLangError`](#sublangerror)
+    * [`SubServerError`](#subservererror)
+    * [`SubUploadError`](#subuploaderror)
+
+## `subwinder.exceptions` module
 
 This just contains the definitions for all the exceptions used by the library.
 
@@ -18,11 +29,11 @@ from subwinder.exceptions import (
 )
 ```
 
-#### `SubWinderError`
+### `SubWinderError`
 
-This is the base exception that all the other custom exceptions are derived from. It's honestly just used when either something violates an assumption I made about the API or when the API returns a status code that I have no idea why it was raised. All of these places point back to raising an issue at this repo to be addressed though to try and fix any problems I missed.
+This is the base exception that all the other custom exceptions are derived from. It's honestly just used when either something violates an assumption I made about the API or when the API returns a status code that I have no idea why it was raised. All of these places point back to raising an issue in this repo to try and address the issue.
 
-#### `SubAuthError`
+### `SubAuthError`
 
 Raised when trying to use `AuthSubWinder` without providing a username, password, or useragent. Or this is raised when the API returns a response indicating that user tried to perform an invalid action (401) or when the useragent isn't valid in some way (411, 414, 415).
 
@@ -34,16 +45,16 @@ import os
 
 # Username isn't provided in environment variables
 assert "OPEN_SUBTITLES_USERNAME" not in os.environ
-# Nor is it given when creating the `AuthSubWinder` so `SubAuthError` is raised
+# nor is it given when creating the `AuthSubWinder` so `SubAuthError` is raised
 with AuthSubWinder() as asw:
     ...
 ```
 
-#### `SubDownloadError`
+### `SubDownloadError`
 
 Raised when the user tries to download subtitles in a way that needs either the directory name or media name without having been provided that information. Or this is raised when the user has reached the download limit.
 
-#### `SubHashError`
+### `SubHashError`
 
 Raised when the user in some way tries to get the `subwinder.hashers.special_hash` of a file that is below the minimum required size of 128 KiB.
 
@@ -59,7 +70,7 @@ assert os.path.size("/some/file.mkv") < 128 * 1024
 media = Media.from_file("/some/file.mkv")
 ```
 
-#### `SubLangError`
+### `SubLangError`
 
 Raised when the user tries to convert a language code using one of the global objects from `subwinder.lang` using an invalid value.
 
@@ -71,10 +82,10 @@ from subwinder.lang import LangFormat, lang_longs
 lang_2 = lang_longs.convert("Gibberish", LangFormat.LANG_2)
 ```
 
-#### `SubServerError`
+### `SubServerError`
 
 When the server raises a 5xx error on a request or when the user hits more than 40 requests in 10 seconds the library retries the request with exponential backoff for at least 10 seconds, but if that timeout is exceeded and the server is still returning one a 5xx or too many requests then a `SubServerError` is raised.
 
-#### `SubUploadError`
+### `SubUploadError`
 
 Raised if the user attempts to upload subtitles and the server returns a response for either invalid subtitles format (402) or internal subtitle validation failure (416).

@@ -1,10 +1,8 @@
-**TODO: this page is still a work in progress**
-
-## Custom Classes
+# Custom Classes
 
 This consists of the classes defined in the `subwinder.info`, `subwinder.media`, and `subwinder.results` modules.
 
-### Table of Contents
+## Table of Contents
 
 * [`subwinder.info` module](#subwinderinfo-module)
     * [`build_media_info()`](#build_media_infodata-dirname-filename)
@@ -25,7 +23,7 @@ This consists of the classes defined in the `subwinder.info`, `subwinder.media`,
 * [`subwinder.results` module](#subwinderresults-module)
     * [`SearchResult`](#searchresult)
 
-### `subwinder.info` module
+## `subwinder.info` module
 
 This module contains a number of info classes used by the API as well as a helper function to handle building the correct `MediaInfo` derivative automatically.
 
@@ -43,7 +41,7 @@ from subwinder.info import (
 )
 ```
 
-#### `build_media_info(data, dirname, filename)`
+### `build_media_info(data, dirname, filename)`
 
 This function is used to automatically create the correct `MediaInfo` object from `data`. This of course requires the information for the correct `MediaInfo` to be built.
 
@@ -69,7 +67,7 @@ tv_series = build_media_info(
 assert type(tv_series) == TvSeriesInfo
 ```
 
-#### `UserInfo`
+### `UserInfo`
 
 `dataclass` containing the bare amount of information for a user.
 
@@ -78,7 +76,7 @@ assert type(tv_series) == TvSeriesInfo
 | `id` | `str` | The user's unique id provided by opensubtitles |
 | `nickname` | `str` | The name of the user |
 
-#### `FullUserInfo` derived from `UserInfo`
+### `FullUserInfo` derived from `UserInfo`
 
 Contains more thorough information on a user.
 
@@ -90,7 +88,7 @@ Contains more thorough information on a user.
 | `uploads` | `int` | The total number of subtitles uploaded by the user |
 | `web_languages` | `str` | The 2 letter language code used for the user on the website |
 
-#### `Comment`
+### `Comment`
 
 This stores all the information to represent a comment.
 
@@ -100,7 +98,7 @@ This stores all the information to represent a comment.
 | `comment_str` | `str` | The comment's text |
 | `created` | `datetime.datetime` | When the comment was left |
 
-#### `MediaInfo`
+### `MediaInfo`
 
 This is the base class used for representing several kinds of media returned by the API.
 
@@ -112,19 +110,19 @@ This is the base class used for representing several kinds of media returned by 
 | `name` | `str` | The name of the media |
 | `year` | `int` | The year the media was released |
 
-#### `MovieInfo` derived from `MediaInfo`
+### `MovieInfo` derived from `MediaInfo`
 
 This class represents a movie returned by the API. The members are identical to `MediaInfo` with the extra context that it's specifically for a movie.
 
 _Members are identical to `MediaInfo`_
 
-#### `TvSeriesInfo` derived from `MediaInfo`
+### `TvSeriesInfo` derived from `MediaInfo`
 
 Much like `MovieInfo` this class represents a TV series returned by the API. The members are again identical to `MediaInfo` with the extra context that it's specifically for a TV series.
 
 _Members are identical to `MediaInfo`_
 
-#### `EpisodeInfo` derived from `TvSeriesInfo`
+### `EpisodeInfo` derived from `TvSeriesInfo`
 
 An episode belonging to a tv series, much like `TvSeriesInfo`, but with a season and episode number.
 
@@ -133,7 +131,7 @@ An episode belonging to a tv series, much like `TvSeriesInfo`, but with a season
 | `episode` | `int` | The episode number for this episode |
 | `season` | `int` | The season number for this episode |
 
-##### `.from_tv_series(tv_series, season, episode)`
+#### `.from_tv_series(tv_series, season, episode)`
 
 This `classmethod` provides the ability to create an `EpisodeInfo` from an existing `TvSeriesInfo`. This can be used when the API returns a `TvSeriesInfo` and you would like to use a method that requires a `EpisodeInfo` instead such as `AuthSubWinder`'s `search_subtitles` method. This information could be entered manually or found using something like a regex on the filename.
 
@@ -149,7 +147,7 @@ This `classmethod` provides the ability to create an `EpisodeInfo` from an exist
 episode = EpisodeInfo.from_tv_series(tv_series, 1, 2)
 ```
 
-#### `SubtitlesInfo`
+### `SubtitlesInfo`
 
 | Member | Type | Description |
 | :---: | :---: | :--- |
@@ -165,7 +163,7 @@ episode = EpisodeInfo.from_tv_series(tv_series, 1, 2)
 | `rating` | `float` | If no ratings are left then `rating` is `None` otherwise its the average rating left on the subtitles |
 | `size` | `int` | The size of the subtitles file in bytes |
 
-### `subwinder.media` module
+## `subwinder.media` module
 
 This module just contains the `Subtitles` and `Media` classes used to create objects from local files.
 
@@ -173,11 +171,11 @@ This module just contains the `Subtitles` and `Media` classes used to create obj
 from subwinder.media import Media, Subtitles
 ```
 
-#### `Subtitles`
+### `Subtitles`
 
 This class honestly seems useless at his point, if I get anything about it figured out then I'll update this.
 
-#### `Media`
+### `Media`
 
 This class is used to get the `special_hash` and filesize of a media file which is useful for searching for subtitles using an exact file match.
 
@@ -188,7 +186,7 @@ This class is used to get the `special_hash` and filesize of a media file which 
 | `hash` | `str` | The hexadecimal `special_hash` of the media |
 | `size` | `int` | The size of the media in bytes |
 
-##### Initialization
+#### Initialization
 
 _Note: `hash` and `size` are just stored directly_
 
@@ -198,7 +196,7 @@ _Note: `hash` and `size` are just stored directly_
 | `hash` | `str` | _Refer to member_ |
 | `size` | `int` | _Refer to member_ |
 
-##### `.from_file(filepath)`
+#### `.from_file(filepath)`
 
 This `classmethod` makes it easy to build a `Media` object directly from a local file using the file's `filepath`.
 
@@ -211,7 +209,7 @@ This `classmethod` makes it easy to build a `Media` object directly from a local
 movie = Media.from_file("/path/to/move.mp4")
 ```
 
-### `subwinder.results` module
+## `subwinder.results` module
 
 This module just contains the `SearchResult` class and should likely just be merged into `subwinder.info`
 
@@ -219,7 +217,7 @@ This module just contains the `SearchResult` class and should likely just be mer
 from subwinder.results import SearchResult
 ```
 
-#### `SearchResult`
+### `SearchResult`
 
 This class represents a result returned by `AuthSubWinder`'s `search_subtitles` method.
 

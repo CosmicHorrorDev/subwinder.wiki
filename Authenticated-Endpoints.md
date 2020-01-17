@@ -1,4 +1,4 @@
-## Authenticated Endpoints (`subwinder.auth` module)
+# Authenticated Endpoints (`subwinder.auth` module)
 
 All functionality with the authenticated API is exposed exclusively through the `subwinder.auth` module. This contains solely the `AuthSubWinder` class with the following functionality.
 
@@ -6,7 +6,7 @@ All functionality with the authenticated API is exposed exclusively through the 
 from subwinder.auth import AuthSubWinder
 ```
 
-### Table of Contents
+## Table of Contents
 
 * [`AuthSubWinder`](#authsubwinder)
     * [Initialization](#initialization)
@@ -19,11 +19,11 @@ from subwinder.auth import AuthSubWinder
     * [`.suggest_media()`](#suggest_mediaquery)
     * [`.user_info()`](#user_info)
 
-### `AuthSubWinder`
+## `AuthSubWinder`
 
 The class that handles all authenticated functionality exposed by the opensubtitles API.
 
-#### Initialization
+### Initialization
 
 `AuthSubWinder` is initialized using a `with` statement to handle automatically logging in and out of the API.
 
@@ -38,7 +38,7 @@ with AuthSubWinder("<username>", "<password>", "<useragent>") as asw:
     ...
 ```
 
-#### `.download_subtitles(downloads, download_dir, name_format)`
+### `.download_subtitles(downloads, download_dir, name_format)`
 
 Download subtitles will download the subtitles for all the `downloads` either beside the original media or to `download_dir` using the naming scheme specified by `name_format`. The API limits requests to 20 downloads, but this library automatically batches the requests in groups of 20 for you.
 
@@ -61,7 +61,7 @@ download_paths = asw.download_subtitles(
 )
 ```
 
-#### `.get_comments(search_results)`
+### `.get_comments(search_results)`
 
 Get comments will get any of the comments people left on all the `search_results`.
 
@@ -81,7 +81,7 @@ for result, comments in zip(search_results, result_comments):
         print(f"{comment.author.nickname}: {comment.comment_str}")
 ```
 
-#### `.guess_media(queries, ranking_func, **rank_params)`
+### `.guess_media(queries, ranking_func, **rank_params)`
 
 Tries to guess the movies or TV series that match the each of the `queries` strings.
 
@@ -105,7 +105,7 @@ guesses = asw.get_comments(
 )
 ```
 
-#### `.ping()`
+### `.ping()`
 
 The API automatically logs users out after 15 minutes of no activity, so if you want to keep a session active, but have no work to do currently you can call this method every 15 minutes (or just start a new session later).
 
@@ -114,7 +114,7 @@ The API automatically logs users out after 15 minutes of no activity, so if you 
 asw.ping()
 ```
 
-#### `.report_movie(search_result)`
+### `.report_movie(search_result)`
 
 **Note:** this can only be used for `SearchResult`s that were found by searching with a `Media` object since it's tied to that specific file.
 
@@ -129,7 +129,7 @@ This is used to hint to the API that the subtitles for this `SearchResult` are w
 asw.report_movie(search_result)
 ```
 
-#### `.search_subtitles(queries, ranking_func, **rank_params)`
+### `.search_subtitles(queries, ranking_func, **rank_params)`
 
 Searches for subtitles for each query in `queries`. The API also limits the number of `queries` allowed, but again this library automatically batches the requests for you.
 
@@ -152,7 +152,7 @@ search_results = asw.search_subtitles(
 )
 ```
 
-#### `.suggest_media(query)`
+### `.suggest_media(query)`
 
 Much like `guess_media` this attempts to guess the media for `query`. I'm honestly not sure how much it's use-case differs from that of `guess_media` other than only taking one query.
 
@@ -166,7 +166,7 @@ Much like `guess_media` this attempts to guess the media for `query`. I'm honest
 media_results = asw.suggest_media("matrix")
 ```
 
-#### `.user_info()`
+### `.user_info()`
 
 Used to get info on the signed in user, it returns all the information provided in the `FullUserInfo` class.
 

@@ -1,4 +1,4 @@
-**Note: everything is still being created, consider this whole wiki to be lying (barring this message) till this message is removed**
+# `subwinder`'s Wiki
 
 The documentation has been split into several different parts
 
