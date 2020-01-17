@@ -2,6 +2,20 @@
 
 All functionality with the unauthenticated API are exposed exclusively through the `subwinder.base` and `subwinder.lang` modules.
 
+### Table of Contents
+
+* [`subwinder.base` module](#subwinderbase-module)
+    * [`Subwinder`](#subwinder)
+        * [Initialization](#initialization)
+        * [`.get_languages()`](#get_languages)
+* [`subwinder.lang` module](#subwinderlang-module)
+    * [`lang_2s`, `lang_3s`, and `lang_longs`](#lang_2s--lang_3s--and-lang_longs)
+        * [`.convert()`](#convertlang-to_format)
+        * [`<lang> in lang_2s`](#lang-in-lang_2s-__contains__lang)
+        * [`lang_3s[<index>]`](#lang_3sindex-__getitem__index)
+        * [`iter(lang_longs)`](#iterlang_longs-__iter__)
+        * [`len(lang_2s)`](#lenlang_2s-__len__)
+
 ### `subwinder.base` module
 
 This contains solely the `SubWinder` class with the following methods.
@@ -10,7 +24,11 @@ This contains solely the `SubWinder` class with the following methods.
 from subwinder.base import SubWinder
 ```
 
-#### `SubWinder.__init__()`
+#### `SubWinder`
+
+This class provides the functionality of the unauthenticated API.
+
+##### Initialization
 
  `SubWinder`'s constructor takes no values.
 
@@ -18,9 +36,11 @@ from subwinder.base import SubWinder
 sw = SubWinder()
 ```
 
-#### `sw.get_languages()`
+##### `.get_languages()`
 
-Languages for opensubtitles.org seem to follow the [ISO 639-1 and ISO 639-2/B](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language specifications. This method returns a list of the supported language codes in tuples consisting of the 2 letter, 3 letter, and long form for each language.
+Languages for opensubtitles.org seem to follow the [ISO 639-1 and ISO 639-2/B](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language specifications.
+
+**Returns:** A list of the supported language codes in tuples consisting of the 2 letter, 3 letter, and long form for each supported language.
 
 ```python
 sw = SubWinder()
@@ -34,7 +54,7 @@ assert sw.get_languages() == [
 
 ### `subwinder.lang` module
 
-This module contains an enum `LangFormat` and the global objects `lang_2s`, `lang_3s`, and `lang_longs` that are all `_Lang` classes. The `LangFormat just contains information for converting between the different formats while each of the global objects have the following functionality.
+This module contains the `Enum` `LangFormat` and the global `_Lang` objects `lang_2s`, `lang_3s`, and `lang_longs`. The `LangFormat` just contains information for converting between the different formats while each of the global objects have the following functionality.
 
 ```python
 from subwinder.lang import LangFormat, lang_2s, lang_3s, lang_longs
@@ -44,9 +64,20 @@ from subwinder.lang import _Lang
 assert type(lang_2s) == _Lang
 ```
 
-#### `.convert(lang, to_format)`
+#### `lang_2s`, `lang_3s`, and `lang_longs`
+
+The global objects used to perform the language conversion and listing operations of the API. Used to cache the language response from the API, cache is automatically updated hourly to ensure things like daemons will still have updated language lists. These objects are already created so there is no initialization needed.
+
+##### `.convert(lang, to_format)`
 
 Converts the provided `lang` from the global object's format to the provided `to_format`.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `lang` | `str` | The language tag you would like to convert |
+| `to_format` | `LangFormat` value | The format `lang` is converted to |
+
+**Returns:** `lang` in the format of `to_format`.
 
 ```python
 assert lang_2s.convert("en", LangFormat.LANG_3) == "eng"
@@ -54,7 +85,7 @@ assert lang_3s.convert("eng", LangFormat.LANG_LONG) == "English"
 assert lang_longs.convert("English", LangFormat.LANG_2) == "en"
 ```
 
-#### `<lang> in lang_2s` (`.__contains__(<lang>)`)
+##### `<lang> in lang_2s` (`.__contains__(<lang>)`)
 
 Checks if `<lang>` is in the listings contained by `lang_2s`, `lang_3s`, or `lang_longs`.
 
@@ -64,7 +95,7 @@ assert "eng" in lang_3s
 assert "English" in lang_longs
 ```
 
-#### `lang_3s[<index>]` (`.__getitem(<index>)`)
+##### `lang_3s[<index>]` (`.__getitem__(<index>)`)
 
 Returns the value stored at `<index>` location in either `lang_2s`, `lang_3`, or `lang_longs`.
 
@@ -74,7 +105,7 @@ assert lang_3s[1] == "afr"
 assert lang_longs[-1] == "Vietnamese"
 ```
 
-#### `iter(lang_longs)` (`.__iter__()`)
+##### `iter(lang_longs)` (`.__iter__()`)
 
 Allows for anything that takes an `iter` to use `lang_2s`, `lang_3s`, or `lang_longs`.
 
@@ -89,7 +120,7 @@ for lang in lang_longs:
     ...
 ```
 
-#### `len(lang_2s)` (`.__len__()`)
+##### `len(lang_2s)` (`.__len__()`)
 
 ```python
 assert len(lang_2s) == 88
