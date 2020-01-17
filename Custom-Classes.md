@@ -97,8 +97,8 @@ This stores all the information to represent a comment.
 | Member | Type | Description |
 | :---: | :---: | :--- |
 | `author` | `UserInfo` | The author of the comment |
-| `comment_str` | `str` | The comment's text |
-| `created` | `datetime.datetime` | When the comment was left |
+| `text` | `str` | The comment's text |
+| `date` | `datetime.datetime` | When the comment was left |
 
 ### `MediaInfo`
 
