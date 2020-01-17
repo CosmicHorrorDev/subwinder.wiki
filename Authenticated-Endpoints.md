@@ -12,7 +12,13 @@ from subwinder.auth import AuthSubWinder
 
 #### Initialization
 
-`AuthSubWinder` is initialized using a `with` statement to handle automatically logging in and out of the API. This is done by providing the `username`, `password`, and `useragent` for your application. These can be passed in the constructor, or set using the `OPEN_SUBTITLES_USERNAME`, `OPEN_SUBTITLES_PASSWORD`, and `OPEN_SUBTITLES_USERAGENT` environment variables.
+`AuthSubWinder` is initialized using a `with` statement to handle automatically logging in and out of the API.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `username` | `str` or `None` | (Default `None`) opensubtitles account username, can also be set with the `OPEN_SUBTITLES_USERNAME` env var |
+| `password` | `str` or `None` | (Default `None`) opensubtitles account password, can also also be set with the `OPEN_SUBTITLES_PASSWORD` env var |
+| `useragent` | `str` or `None` | (Default `None`) Program's useragent, can also be set with the `OPEN_SUBTITLES_USERAGENT` env var |
 
 ```python
 with AuthSubWinder("<username>", "<password>", "<useragent>") as asw:
@@ -23,10 +29,14 @@ with AuthSubWinder("<username>", "<password>", "<useragent>") as asw:
 
 Download subtitles will download the subtitles for all the `downloads` either beside the original media or to `download_dir` using the naming scheme specified by `name_format`. The API limits requests to 20 downloads, but this library automatically batches the requests in groups of 20 for you.
 
-* `downloads` is a list of `SearchResults` to download subtitles for.
-* `download_dir` (default `None`) is the directory to download all subtitles to. When `None` it is the directory of each of the original `Media` searched for: however, if the search was done using some `MediaInfo` returned by another method then there is no directory info stored (one of the items in `downloads` would have `.media.dirname is None`). In this case you can set the `dirname` explicitly, or you can set `download_dir` to have all subtitles download there.
-* `name_format`: (default `"{upload_filename}"`) is the format used to name the downloaded subtitles. It defaults to the uploaded filename for the subtitles: however, it gets `format`ed with possible values including `media_name` for the name of the `Media` without the file extension originally searched for (same situation as `download_dir`, may have to set `.media.filename`), `lang_2`, `lang_3`, `ext`, `upload_name`, and `upload_filename`. A popular format would be `"{media_name}.{lang_3}.{ext}"`.
-* Returns the filepaths of where subtitles were downloaded.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `downloads`| `list<SearchResult>` | `SearchResult` to download subtitles for |
+| `download_dir` | `str` or `None` | (Default `None`) The directory the subtitles are downloaded into. If `None` it will attempt to download next to the original `Media` file: however, some `SearchResult`s will not be associated to a media (`.media.dirname is None`) so this will raise a `SubDownloadError`. This can be fixed by either setting `download_dir` or by setting any missing `.media.dirname` |
+| `name_format` | `str` | (Default `"{upload_filename}"`) is the format used to name the downloaded subtitles. It defaults to the uploaded filename for the subtitles: however, it gets `format`ed with possible values including `media_name` for the name of the `Media` without the file extension that was searched for (same situation as `download_dir`, may have to set `.media.filename`), `lang_2`, `lang_2`, `ext` for the extension, `upload_name`, `upload_filename`. A popular format would be `"{media_name}.{lang_3}.{ext}"` |
+
+**Returns:** the full filepaths of where subtitles were downloaded.
 
 ```python
 # If the `dirname is None` then we can avoid an exception by either setting the
@@ -34,7 +44,7 @@ Download subtitles will download the subtitles for all the `downloads` either be
 assert downloads[0].media.dirname is None
 downloads[0].media.dirname = "/path/to/subtitles"
 download_paths = asw.download_subtitles(
-    downloads, name_format="{upload_name}-{lang_2}.{ext}"
+    downloads, name_format="{upload_name}-{media_name}-{lang_2}.{ext}"
 )
 ```
 
@@ -42,8 +52,12 @@ download_paths = asw.download_subtitles(
 
 Get comments will get any of the comments people left on all the `search_results`.
 
-* `search_results` is a list of `SearchResults` to get comments for.
-* Returns a list of lists of `Comment`s where each list is all the comments left on each `SearchResult`.
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `search_results` | `list<SearchResult>` | List of `SearchResult`s to get comments for |
+
+
+**Returns:** a list of lists of `Comment`s (`list<list<Comment>>`) where each list is all the comments left on each `SearchResult`.
 
 ```python
 # Say we wanted to print out any of the comments left on the `search_results`
@@ -58,10 +72,13 @@ for result, comments in zip(search_results, result_comments):
 
 Tries to guess the movies or TV series that match the each of the `queries` strings.
 
-* `queries` is a list of strings to guess media for.
-* `ranking_func` (default `subwinder.ranking._rank_guess_media`) is a function used to pick the "best" media from the returned guesses. This function takes each returned response that is formatted [as specified here](https://trac.opensubtitles.org/projects/opensubtitles/wiki/XMLRPC#GuessMovieFromString) along with any `**rank_params` provided, and returns the values considered the best match. The default ranking function doesn't take any extra values, and just returns the one listed as the `"BestGuess"`, but you can provide a custom function to use instead as long as it takes and returns values in the provided way.
-* `**rank_params` (default `{}`) Any extra params to get passed to `ranking_func`.
-* Returns a list of either `MovieInfo` or `TvSeriesInfo` objects matching the guess for each string in `queries`.
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `queries` | `list<str>` | The list of strings to guess media for |
+| `ranking_func` | `function(results, query, **rank_params) -> best_result` | (Default `subwinder.ranking._rank_guess_media`) The function used to pick the "best" media from the returned guesses. This function takes the response returned for each query in `queries` that is formatted [as specified here](https://trac.opensubtitles.org/projects/opensubtitles/wiki/XMLRPC#GuessMovieFromString) along with the original `query` string and any `**rank_params` passed in. The default just returns the one listed as `"BestGuess"`, but you can supply a custom function that follows this interface |
+| `**rank_params` | `kwargs` | The `kwargs` passed to `ranking_func` |
+
+**Returns:** a list of either `MovieInfo` or `TvSeriesInfo` objects matching the guess for each query in `queries`.
 
 ```python
 def custom_guess_media_ranking(results, query, guess_key="BestGuess"):
@@ -90,7 +107,10 @@ asw.ping()
 
 This is used to hint to the API that the subtitles for this `SearchResult` are wrong for this specific `Media`. They could be de-synchronized, list the wrong language, etc.. After some number of reports the hash will be removed from the database.
 
-* `search_result` is a `SearchResult` object.
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `search_result` | `SearchResult` | The subtitles to report. This has to have been searched for using a `Media` object because reports are tied to the specific movie file |
+
 
 ```python
 asw.report_movie(search_result)
@@ -100,10 +120,13 @@ asw.report_movie(search_result)
 
 Searches for subtitles for each query in `queries`. The API also limits the number of `queries` allowed, but again this library automatically batches the requests for you.
 
-* `queries` is a list of either `Media`, `MovieInfo`, or `EpisodeInfo` objects that you would like to search for subtitles with.
-* `ranking_func` (default `subwinder.ranking._rank_search_subtitles`) is the function used to try to pick the best match for the query from the results. This function takes the `results` returned by the API along with the matching `query` and any `**rank_params` passed in and returns the best result matching the query. A custom function can be specified as well as long as it matches the same interface.
-* `**rank_params` (default `{"exclude_bad:" True, "sub_exts": None}`) are passed to the `ranking_func` by default the ranking function picks the result with the highest `"Score"`. If `exclude_bad` is `True` then it will skip any subtitles that are listed as bad. `sub_exts` can be used to pass a list of excepted formats such as `["srt", "ssa"]`.
-* Returns a list of either `SearchResult` or `None` for each of the `queries`.
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `queries` | `list<Media or MovieInfo or EpisodeInfo>` | The list of objects the you would like to search subtitles for |
+| `ranking_func` | `function(results, query, **rank_params) -> best_result` | (Default `subwinder.ranking._rank_search_subtitles`) The function used to try and pick the best result of the results returned. This function takes the `results` returned by the API, the `query` that the results are returned for, and any `**rank_params` passed in to return the "best" pick |
+| `**rank_params` | `kwargs` | (Default `exclude_bad=True, sub_exts=None`) Passed to `ranking_func` by default the ranking function picks the result with the highest `"Score"`. If `exclude_bad` is `True` then it will skip any subtitles that are listed as bad. `sub_exts` can be used to pass in a list of accepted formats such as `["srt", "ssa"]` |
+
+**Returns:** a list of either `SearchResult` or `None` representing the search result for each of the `queries`.
 
 ```python
 def custom_search_subtitles_ranking(results, query, index=0):
@@ -120,8 +143,11 @@ search_results = asw.search_subtitles(
 
 Much like `guess_media` this attempts to guess the media for `query`. I'm honestly not sure how much it's use-case differs from that of `guess_media` other than only taking one query.
 
-* `query` is a string that you would like to search for.
-* Returns a list of either `MovieInfo` or `TvSeriesInfo` objects attempting to match the `query`.
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `query` | `str` | A string used to try to match some `MediaInfo` derivative |
+
+**Returns:** a list of either `MovieInfo` or `TvSeriesInfo` objects attempting to match the `query`.
 
 ```python
 media_results = asw.suggest_media("matrix")
@@ -131,8 +157,8 @@ media_results = asw.suggest_media("matrix")
 
 Used to get info on the signed in user, it returns all the information provided in the `FullUserInfo` class.
 
-* Returns the `FullUserInfo` object for the signed in user.
+**Returns:** the `FullUserInfo` object for the signed in user.
 
 ```python
 user_info = asw.user_info()
-````
+```
