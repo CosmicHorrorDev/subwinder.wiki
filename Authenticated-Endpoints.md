@@ -1,14 +1,14 @@
-All functionality with the authenticated API is exposed exclusively through the `subwinder.auth` module which is exposed entirely through the `AuthSubWinder` class.
+All functionality with the authenticated API is exposed exclusively through the `subwinder.auth` module which is exposed entirely through the `AuthSubwinder` class.
 
 ```python
-from subwinder.auth import AuthSubWinder
+from subwinder.auth import AuthSubwinder
 ```
 
 ---
 
 ## Table of Contents
 
-* [`AuthSubWinder`](#authsubwinder)
+* [`AuthSubwinder`](#authsubwinder)
     * [Initialization](#initialization)
     * [`.download_subtitles()`](#download_subtitlesdownloads-download_dir-name_format)
     * [`.get_comments()`](#get_commentssearch_results)
@@ -21,13 +21,13 @@ from subwinder.auth import AuthSubWinder
 
 ---
 
-## `AuthSubWinder`
+## `AuthSubwinder`
 
 The class that handles all authenticated functionality exposed by the opensubtitles API.
 
 ### Initialization
 
-`AuthSubWinder` is initialized using a `with` statement to handle automatically logging in and out of the API.
+`AuthSubwinder` is initialized using a `with` statement to handle automatically logging in and out of the API.
 
 | Param | Type | Description |
 | :---: | :---: | :--- |
@@ -36,7 +36,7 @@ The class that handles all authenticated functionality exposed by the opensubtit
 | `useragent` | `str` or `None` | (Default `None`) Program's useragent, can also be set with the `OPEN_SUBTITLES_USERAGENT` env var |
 
 ```python
-with AuthSubWinder("<username>", "<password>", "<useragent>") as asw:
+with AuthSubwinder("<username>", "<password>", "<useragent>") as asw:
     ...
 ```
 

@@ -135,7 +135,7 @@ An episode belonging to a tv series, much like `TvSeriesInfo`, but with a season
 
 #### `.from_tv_series(tv_series, season, episode)`
 
-This `classmethod` provides the ability to create an `EpisodeInfo` from an existing `TvSeriesInfo`. This can be used when the API returns a `TvSeriesInfo` and you would like to use a method that requires a `EpisodeInfo` instead such as `AuthSubWinder`'s `search_subtitles` method. This information could be entered manually or found using something like a regex on the filename.
+This `classmethod` provides the ability to create an `EpisodeInfo` from an existing `TvSeriesInfo`. This can be used when the API returns a `TvSeriesInfo` and you would like to use a method that requires a `EpisodeInfo` instead such as `AuthSubwinder`'s `search_subtitles` method. This information could be entered manually or found using something like a regex on the filename.
 
 | Param | Type | Description |
 | :---: | :---: | :--- |
@@ -226,7 +226,7 @@ from subwinder.results import SearchResult
 
 ### `SearchResult`
 
-This class represents a result returned by `AuthSubWinder`'s `search_subtitles` method.
+This class represents a result returned by `AuthSubwinder`'s `search_subtitles` method.
 
 | Member | Type | Description |
 | :---: | :---: | :--- |

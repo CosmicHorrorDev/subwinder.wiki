@@ -5,7 +5,7 @@ All the custom exceptions used by used by the library are in the `subwinder.exce
 ## Table of Contents
 
 * [`subwinder.exceptions` module](#subwinderexceptions-module)
-    * [`SubWinderError`](#subwindererror)
+    * [`SubwinderError`](#subwindererror)
     * [`SubAuthError`](#subautherror)
     * [`SubDownloadError`](#subdownloaderror)
     * [`SubHashError`](#subhasherror)
@@ -21,7 +21,7 @@ This just contains the definitions for all the exceptions used by the library.
 
 ```python
 from subwinder.exceptions import (
-    SubWinderError,
+    SubwinderError,
     SubAuthError,
     SubDownloadError,
     SubHashError,
@@ -31,24 +31,24 @@ from subwinder.exceptions import (
 )
 ```
 
-### `SubWinderError`
+### `SubwinderError`
 
 This is the base exception that all the other custom exceptions are derived from. It's honestly just used when either something violates an assumption I made about the API or when the API returns a status code that I have no idea why it was raised. All of these places point back to raising an issue in this repo to try and address the issue.
 
 ### `SubAuthError`
 
-Raised when trying to use `AuthSubWinder` without providing a username, password, or useragent. Or this is raised when the API returns a response indicating that user tried to perform an invalid action (401) or when the useragent isn't valid in some way (411, 414, 415).
+Raised when trying to use `AuthSubwinder` without providing a username, password, or useragent. Or this is raised when the API returns a response indicating that user tried to perform an invalid action (401) or when the useragent isn't valid in some way (411, 414, 415).
 
 ```python
-from subwinder.auth import AuthSubWinder
+from subwinder.auth import AuthSubwinder
 
 import os
 
 
 # Username isn't provided in environment variables
 assert "OPEN_SUBTITLES_USERNAME" not in os.environ
-# nor is it given when creating the `AuthSubWinder` so `SubAuthError` is raised
-with AuthSubWinder() as asw:
+# nor is it given when creating the `AuthSubwinder` so `SubAuthError` is raised
+with AuthSubwinder() as asw:
     ...
 ```
 

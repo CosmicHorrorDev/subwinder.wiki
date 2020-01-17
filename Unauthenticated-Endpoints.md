@@ -20,22 +20,22 @@ All functionality with the unauthenticated API are exposed exclusively through t
 
 ## `subwinder.base` module
 
-This contains solely the `SubWinder` class with the following methods.
+This contains solely the `Subwinder` class with the following methods.
 
 ```python
-from subwinder.base import SubWinder
+from subwinder.base import Subwinder
 ```
 
-### `SubWinder`
+### `Subwinder`
 
 This class provides the functionality of the unauthenticated API.
 
 #### Initialization
 
- `SubWinder`'s constructor takes no values.
+ `Subwinder`'s constructor takes no values.
 
 ```python
-sw = SubWinder()
+sw = Subwinder()
 ```
 
 #### `.get_languages()`
@@ -45,7 +45,7 @@ Languages for opensubtitles.org seem to follow the [ISO 639-1 and ISO 639-2/B](h
 **Returns:** A list of the supported language codes in tuples consisting of the 2 letter, 3 letter, and long form for each supported language.
 
 ```python
-sw = SubWinder()
+sw = Subwinder()
 assert sw.get_languages() == [
     ("ab", "abk", "Abkhazian"),
     ("af", "afr", "Afrikaans"),
