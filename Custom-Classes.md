@@ -14,7 +14,7 @@ This consists of the classes defined in the `subwinder.info`, `subwinder.media`,
     * [`MediaInfo`](#mediainfo)
     * [`MovieInfo`](#movieinfo-derived-from-mediainfo)
     * [`TvSeriesInfo`](#tvseriesinfo-derived-from-mediainfo)
-    * [`EpisodeInfo`](#episodeinfo-derived-from-tvseriesino)
+    * [`EpisodeInfo`](#episodeinfo-derived-from-tvseriesinfo)
         * [`.from_tv_series()`](#from_tv_seriestv_series-season-episode)
     * [`SubtitlesInfo`](#subtitlesinfo)
 * [`subwinder.media` module](#subwindermedia-module)
