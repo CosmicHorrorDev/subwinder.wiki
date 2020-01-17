@@ -8,7 +8,7 @@ from subwinder.auth import AuthSubWinder
 
 ### Table of Contents
 
-* [`AuthSubWinder`]()
+* [`AuthSubWinder`](#authsubwinder)
     * [Initialization](#initialization)
     * [`.download_subtitles()`](#download_subtitlesdownloads-download_dir-name_format)
     * [`.get_comments()`](#get_commentssearch_results)
