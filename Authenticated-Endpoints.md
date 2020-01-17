@@ -1,6 +1,4 @@
-# Authenticated Endpoints (`subwinder.auth` module)
-
-All functionality with the authenticated API is exposed exclusively through the `subwinder.auth` module. This contains solely the `AuthSubWinder` class with the following functionality.
+All functionality with the authenticated API is exposed exclusively through the `subwinder.auth` module which is exposed entirely through the `AuthSubWinder` class.
 
 ```python
 from subwinder.auth import AuthSubWinder
