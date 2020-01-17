@@ -1,6 +1,6 @@
-# Custom Classes
-
 This consists of the classes defined in the `subwinder.info`, `subwinder.media`, and `subwinder.results` modules.
+
+---
 
 ## Table of Contents
 
@@ -22,6 +22,8 @@ This consists of the classes defined in the `subwinder.info`, `subwinder.media`,
         * [`.from_file()`](#from_filefilepath)
 * [`subwinder.results` module](#subwinderresults-module)
     * [`SearchResult`](#searchresult)
+
+---
 
 ## `subwinder.info` module
 
@@ -163,6 +165,8 @@ episode = EpisodeInfo.from_tv_series(tv_series, 1, 2)
 | `rating` | `float` | If no ratings are left then `rating` is `None` otherwise its the average rating left on the subtitles |
 | `size` | `int` | The size of the subtitles file in bytes |
 
+---
+
 ## `subwinder.media` module
 
 This module just contains the `Subtitles` and `Media` classes used to create objects from local files.
@@ -208,6 +212,8 @@ This `classmethod` makes it easy to build a `Media` object directly from a local
 ```python
 movie = Media.from_file("/path/to/move.mp4")
 ```
+
+---
 
 ## `subwinder.results` module
 

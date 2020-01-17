@@ -1,6 +1,6 @@
-# Unauthenticated Endpoints
-
 All functionality with the unauthenticated API are exposed exclusively through the `subwinder.base` and `subwinder.lang` modules.
+
+---
 
 ## Table of Contents
 
@@ -15,6 +15,8 @@ All functionality with the unauthenticated API are exposed exclusively through t
         * [`lang_3s[<index>]`](#lang_3sindex-__getitem__index)
         * [`iter(lang_longs)`](#iterlang_longs-__iter__)
         * [`len(lang_2s)`](#lenlang_2s-__len__)
+
+---
 
 ## `subwinder.base` module
 
@@ -51,6 +53,8 @@ assert sw.get_languages() == [
     ("vi", "vie", "Vietnamese"),
 ]
 ```
+
+---
 
 ## `subwinder.lang` module
 

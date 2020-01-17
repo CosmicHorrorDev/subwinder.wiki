@@ -1,6 +1,4 @@
-# `subwinder`'s Wiki
-
-The documentation has been split into several different parts
+The documentation has been split into the following pages:
 
 * [Unauthenticated Endpoints](https://github.com/LovecraftianHorror/subwinder/wiki/Unauthenticated-Endpoints) covers the usage of the base `SubWinder` object along with all of the language listing and conversion options. All of which can be used without providing login information to the API.
 * [Authenticated Endpoints](https://github.com/LovecraftianHorror/subwinder/wiki/Authenticated-Endpoints) covers specifically the usage of `AuthSubWinder`object's methods that use the authenticated API.
