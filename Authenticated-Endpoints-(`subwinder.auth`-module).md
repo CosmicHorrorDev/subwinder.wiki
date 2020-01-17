@@ -6,6 +6,8 @@ All functionality with the authenticated API is exposed exclusively through the 
 from subwinder.auth import AuthSubWinder
 ```
 
+---
+
 ## Table of Contents
 
 * [`AuthSubWinder`](#authsubwinder)
@@ -18,6 +20,8 @@ from subwinder.auth import AuthSubWinder
     * [`.search_subtitles()`](#search_subtitlesqueries-ranking_func-rank_params)
     * [`.suggest_media()`](#suggest_mediaquery)
     * [`.user_info()`](#user_info)
+
+---
 
 ## `AuthSubWinder`
 
