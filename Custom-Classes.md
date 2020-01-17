@@ -162,8 +162,9 @@ episode = EpisodeInfo.from_tv_series(tv_series, 1, 2)
 | `lang_2` | `str` | The subtitles' language in the 2 letter format |
 | `lang_3` | `str` | The subtitles' language in the 3 letter format |
 | `num_comments` | `int` | The number of comments left on the subtitles |
-| `rating` | `float` | If no ratings are left then `rating` is `None` otherwise its the average rating left on the subtitles |
+| `rating` | `float` of `None` | If no ratings are left then `rating` is `None` otherwise its the average rating left on the subtitles |
 | `size` | `int` | The size of the subtitles file in bytes |
+| `sub_to_movie_id` | `str` or `None` | The unique id tying these subtitles to a movie hash. Will be `None` if this search wasn't matched using a `Media` object |
 
 ---
 
