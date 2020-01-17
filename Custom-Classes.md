@@ -84,10 +84,10 @@ Contains more thorough information on a user.
 
 | Member | Type | Description |
 | :---: | :---: | :--- |
-| `downloads` | `int` | The total number of subtitles downloaded by the user |
+| `num_downloads` | `int` | The total number of subtitles downloaded by the user |
+| `num_uploads` | `int` | The total number of subtitles uploaded by the user |
 | `preferred_langauges` | `list<str>` | List of the preferred languages in the 2 letter format |
 | `rank` | `str` | The opensubtitles rank of the user |
-| `uploads` | `int` | The total number of subtitles uploaded by the user |
 | `web_languages` | `str` | The 2 letter language code used for the user on the website |
 
 ### `Comment`
@@ -153,7 +153,6 @@ episode = EpisodeInfo.from_tv_series(tv_series, 1, 2)
 
 | Member | Type | Description |
 | :---: | :---: | :--- |
-| `downloads` | `int` | The number of times these subtitles were downloaded |
 | `encoding` | `str` | The text encoding type of the subtitles file |
 | `ext` | `str` | The extension of the subtitles file |
 | `file_id` | `str` | The unique id for the subtitles file (not sure why this is separate from `id` |
@@ -162,6 +161,7 @@ episode = EpisodeInfo.from_tv_series(tv_series, 1, 2)
 | `lang_2` | `str` | The subtitles' language in the 2 letter format |
 | `lang_3` | `str` | The subtitles' language in the 3 letter format |
 | `num_comments` | `int` | The number of comments left on the subtitles |
+| `num_downloads` | `int` | The number of times these subtitles were downloaded |
 | `rating` | `float` or `None` | If no ratings are left then `rating` is `None` otherwise its the average rating left on the subtitles |
 | `size` | `int` | The size of the subtitles file in bytes |
 | `sub_to_movie_id` | `str` or `None` | The unique id tying these subtitles to a movie hash. Will be `None` if this search wasn't matched using a `Media` object |
