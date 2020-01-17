@@ -1,14 +1,27 @@
-## Authenticated Endpoints
+## Authenticated Endpoints (`subwinder.auth` module)
 
-All functionality with the authenticated API is exposed exclusively through the `subwinder.auth` module.
-
-### `subwinder.auth` module
-
-This contains solely the `AuthSubWinder` class with the following functionality.
+All functionality with the authenticated API is exposed exclusively through the `subwinder.auth` module. This contains solely the `AuthSubWinder` class with the following functionality.
 
 ```python
 from subwinder.auth import AuthSubWinder
 ```
+
+### Table of Contents
+
+* [`AuthSubWinder`]()
+    * [Initialization](#initialization)
+    * [`.download_subtitles()`](#download_subtitlesdownloads-download_dir-name_format)
+    * [`.get_comments()`](#get_commentssearch_results)
+    * [`.guess_media()`](#guess_mediaqueries-ranking_func-rank_params)
+    * [`.ping()`](#ping)
+    * [`.report_movie()`](#report_moviesearch_result)
+    * [`.search_subtitles()`](#search_subtitlesqueries-ranking_func-rank_params)
+    * [`.suggest_media()`](#suggest_mediaquery)
+    * [`.user_info()`](#user_info)
+
+### `AuthSubWinder`
+
+The class that handles all authenticated functionality exposed by the opensubtitles API.
 
 #### Initialization
 
