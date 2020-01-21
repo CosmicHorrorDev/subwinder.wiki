@@ -7,7 +7,9 @@ All functionality with the unauthenticated API are exposed exclusively through t
 * [`subwinder.base` module](#subwinderbase-module)
     * [`Subwinder`](#subwinder)
         * [Initialization](#initialization)
+        * [`.daily_download_info()`](#daily_download_info)
         * [`.get_languages()`](#get_languages)
+        * [`.server_info()`](#server_info)
 * [`subwinder.lang` module](#subwinderlang-module)
     * [`lang_2s`, `lang_3s`, and `lang_longs`](#lang_2s-lang_3s-and-lang_longs)
         * [`.convert()`](#convertlang-to_format)
@@ -38,6 +40,20 @@ This class provides the functionality of the unauthenticated API.
 sw = Subwinder()
 ```
 
+#### `.daily_download_info()`
+
+Gets information covering the user's daily download information in the form of a `DownloadInfo` object. This information is also exposed through the `.server_info()` method.
+
+**Returns:** A `DownloadInfo` object covering daily download information for the current user.
+
+```python
+from subwinder.info import DownloadInfo
+
+
+sw = Subwinder()
+assert type(sw.daily_download_info()) == DownloadInfo
+```
+
 #### `.get_languages()`
 
 Languages for opensubtitles.org seem to follow the [ISO 639-1 and ISO 639-2/B](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language specifications.
@@ -52,6 +68,20 @@ assert sw.get_languages() == [
     ...
     ("vi", "vie", "Vietnamese"),
 ]
+```
+
+#### `.server_info()`
+
+Lists various information about the opensubtitles server in the form of a `ServerInfo` object.
+
+**Returns:** A `ServerInfo` object listing various information on the opensubtitles server.
+
+```python
+from subwinder.info import ServerInfo
+
+
+sw = Subwinder()
+assert type(sw.server_info()) == ServerInfo
 ```
 
 ---

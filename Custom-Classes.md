@@ -14,6 +14,8 @@ This consists of the classes defined in the `subwinder.info`, `subwinder.media`,
     * [`TvSeriesInfo`](#tvseriesinfo-derived-from-mediainfo)
     * [`EpisodeInfo`](#episodeinfo-derived-from-tvseriesinfo)
         * [`.from_tv_series()`](#from_tv_seriestv_series-season-episode)
+    * [`DownloadInfo`](#downloadinfo)
+    * [`ServerInfo`](#serverinfo)
     * [`SubtitlesInfo`](#subtitlesinfo)
 * [`subwinder.media` module](#subwindermedia-module)
     * [`Subtitles`](#subtitles)
@@ -149,7 +151,38 @@ This `classmethod` provides the ability to create an `EpisodeInfo` from an exist
 episode = EpisodeInfo.from_tv_series(tv_series, 1, 2)
 ```
 
+### `DownloadInfo`
+
+This class contains various information on the daily download info for the current user.
+
+| Member | Type | Description |
+| :---: | :---: | :--- |
+| `downloaded` | `int` | The number of subtitles downloaded today |
+| `ip` | `str` | The IP address used to keep track of the user |
+| `limit` | `int` | The daily download limit for the user |
+| `limit_checked_by` | `str` | How the limit is tracked (normally by `"user_ip"`) |
+| `remaining` | `int` | The remaining number of daily downloads for the user|
+
+### `ServerInfo`
+
+This class represents various information about the opensubtitles server.
+
+| Member | Type | Description |
+| :---: | :---: | :--- |
+| `application` | `str` | The current application program name |
+| `bots_online` | `int` | The number of bots currently online |
+| `daily_download_info` | `DownloadInfo` | Information about the user's daily downloads |
+| `total_subtitles_downloaded` | `int` | The total number of subtitle files downloaded |
+| `total_subtitle_files` | `int` | The number of subtitle files available |
+| `total_movies` | `int` | The number of movies tracked |
+| `users_logged_in` | `int` | The number of users that are logged in |
+| `users_online` | `int` | The number of users currently online |
+| `users_online_peak` | `int` | The peak number of users ever online |
+| `users_registered` | `int` | The number of users with accounts |
+
 ### `SubtitlesInfo`
+
+This class covers various information about a subtitle file.
 
 | Member | Type | Description |
 | :---: | :---: | :--- |

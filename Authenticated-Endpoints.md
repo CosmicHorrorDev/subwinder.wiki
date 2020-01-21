@@ -42,7 +42,7 @@ with AuthSubwinder("<username>", "<password>", "<useragent>") as asw:
 
 ### `.download_subtitles(downloads, download_dir, name_format)`
 
-Download subtitles will download the subtitles for all the `downloads` either beside the original media or to `download_dir` using the naming scheme specified by `name_format`. The API limits requests to 20 downloads, but this library automatically batches the requests in groups of 20 for you.
+Download subtitles will download the subtitles for all the `downloads` either beside the original media or to `download_dir` using the naming scheme specified by `name_format`. The API limits requests to 20 downloads, but this library automatically batches the requests in groups of 20 for you. However there is also a daily limit on downloads, so if the number of downloads will put the user over that limit then this will raise a `SubDownloadError`. You can check the number of remaining downloads and chunk the request with `.daily_download_info().remaining` to prevent this.
 
 
 | Param | Type | Description |
