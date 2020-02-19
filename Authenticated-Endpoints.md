@@ -19,6 +19,7 @@ from subwinder.auth import AuthSubwinder
     * [`.search_subtitles()`](#search_subtitlesqueries-ranking_func-rank_params)
     * [`.suggest_media()`](#suggest_mediaquery)
     * [`.user_info()`](#user_info)
+    * [`.vote()`](#votesearch_result-score)
 
 ---
 
@@ -50,8 +51,6 @@ Adds a comment to the `search_result` were the text is `comment_str` and optiona
 | `search_result` | `SearchResult` | `SearchResult` to leave the comment on |
 | `comment_str` | `str` | The text for the comment |
 | `bad` | `bool` | (Default `False`) Indicate whether the comment is because the subtitles are bad |
-
-**Returns:** `None`
 
 ```python
 # Leave a comment for subtitles you liked
@@ -203,3 +202,12 @@ Used to get info on the signed in user, it returns all the information provided 
 ```python
 user_info = asw.user_info()
 ```
+
+### `.vote(search_result, score)`
+
+Add your vote with a score between 1 and 10 for the subtitles indicated by `search_result`
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `search_result` | `SearchResult` | The search result for the subtitles that you want to vote on |
+| `score` | `int` | Rating between 1 and 10 that you give the subtitles |
