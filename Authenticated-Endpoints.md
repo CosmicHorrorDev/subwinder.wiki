@@ -10,6 +10,7 @@ from subwinder.auth import AuthSubwinder
 
 * [`AuthSubwinder`](#authsubwinder)
     * [Initialization](#initialization)
+    * [`.add_comment()`](#add_commentsearch_result-comment_str-bad)
     * [`.download_subtitles()`](#download_subtitlesdownloads-download_dir-name_format)
     * [`.get_comments()`](#get_commentssearch_results)
     * [`.guess_media()`](#guess_mediaqueries-ranking_func-rank_params)
@@ -38,6 +39,31 @@ The class that handles all authenticated functionality exposed by the opensubtit
 ```python
 with AuthSubwinder("<username>", "<password>", "<useragent>") as asw:
     ...
+```
+
+### `.add_comment(search_result, comment_str, bad)`
+
+Adds a comment to the `search_result` were the text is `comment_str` and optionally you may indicate whether the comment is to indicate that the subtitles for the `search_result` are `bad`.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `search_result` | `SearchResult` | `SearchResult` to leave the comment on |
+| `comment_str` | `str` | The text for the comment |
+| `bad` | `bool` | (Default `False`) Indicate whether the comment is because the subtitles are bad |
+
+**Returns:** `None`
+
+```python
+# Leave a comment for subtitles you liked
+asw.add_comment(search_result1, "Perfect subtitles!")
+
+# Leave a comment on some bad subtitles (Ex: would be if the subtitles aren't
+# in sync even if the match was using the size and hash)
+asw.add_comment(
+    search_result2,
+    "Subtitles weren't synced even though the match was with hash and size",
+    bad=True,
+)
 ```
 
 ### `.download_subtitles(downloads, download_dir, name_format)`
