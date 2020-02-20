@@ -11,9 +11,11 @@ from subwinder.auth import AuthSubwinder
 * [`AuthSubwinder`](#authsubwinder)
     * [Initialization](#initialization)
     * [`.add_comment()`](#add_commentsearch_result-comment_str-bad)
+    * [`.auto_update()`](#auto_updateprogram_new)
     * [`.download_subtitles()`](#download_subtitlesdownloads-download_dir-name_format)
     * [`.get_comments()`](#get_commentssearch_results)
     * [`.guess_media()`](#guess_mediaqueries-ranking_func-rank_params)
+    * [`.preview_subtitles`](#preview_subtitlesqueries)
     * [`.ping()`](#ping)
     * [`.report_movie()`](#report_moviesearch_result)
     * [`.search_subtitles()`](#search_subtitlesqueries-ranking_func-rank_params)
@@ -63,6 +65,29 @@ asw.add_comment(
     "Subtitles weren't synced even though the match was with hash and size",
     bad=True,
 )
+```
+
+### `.auto_update(program_name)`
+
+Useful for programs using this library, returns current information for `program_name` allowing for programs to know when an update is required.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `program_name` | `str` | The name of the current program |
+
+**Returns:** `dict` containing information about the program. See example below for more information
+
+```python
+info = asw.auto_update("SubDownloader")
+
+print(info)
+# Info will have some information like
+# {
+#     "version": "{program_version_number}",
+#     "url_windows": "{url_for_windows_download}",
+#     "url_linux": "{url_for_linux_download}",
+#     "comments": "{comment_for_latest_release}"
+# }
 ```
 
 ### `.download_subtitles(downloads, download_dir, name_format)`
@@ -130,6 +155,25 @@ guesses = asw.get_comments(
     ranking_func=custom_guess_media_ranking,
     guess_key="GuessMovieFromString",
 )
+```
+
+### `.preview_subtitles(queries)`
+
+Gets a preview for the given list of `SearchResults`. This can be used to try and determine the quality of subtitles before downloading them.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `queries` | `list<SearchResult>` | The list of search results that you want to get previews for |
+
+**Returns:** A `list<str>` where each string in the list is the corresponding preview for each `SearchResult` given.
+
+```python
+# Want to get previews for `search_results`
+previews = asw.preview_subtitles(search_results)
+
+# Do something with each preview...
+for preview in previews:
+    pass
 ```
 
 ### `.ping()`
