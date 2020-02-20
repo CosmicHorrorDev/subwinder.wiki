@@ -11,7 +11,7 @@ from subwinder.auth import AuthSubwinder
 * [`AuthSubwinder`](#authsubwinder)
     * [Initialization](#initialization)
     * [`.add_comment()`](#add_commentsearch_result-comment_str-bad)
-    * [`.auto_update()`](#auto_updateprogram_new)
+    * [`.auto_update()`](#auto_updateprogram_name)
     * [`.download_subtitles()`](#download_subtitlesdownloads-download_dir-name_format)
     * [`.get_comments()`](#get_commentssearch_results)
     * [`.guess_media()`](#guess_mediaqueries-ranking_func-rank_params)
@@ -255,3 +255,8 @@ Add your vote with a score between 1 and 10 for the subtitles indicated by `sear
 | :---: | :---: | :--- |
 | `search_result` | `SearchResult` | The search result for the subtitles that you want to vote on |
 | `score` | `int` | Rating between 1 and 10 that you give the subtitles |
+
+```python
+# Leave a good rating if the subtitles were good
+asw.vote(search_result, 10)
+```
