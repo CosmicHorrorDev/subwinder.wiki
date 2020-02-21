@@ -10,6 +10,7 @@ All the custom exceptions used by used by the library are in the `subwinder.exce
     * [`SubDownloadError`](#subdownloaderror)
     * [`SubHashError`](#subhasherror)
     * [`SubLangError`](#sublangerror)
+    * [`SubLibError`](#subliberror)
     * [`SubServerError`](#subservererror)
     * [`SubUploadError`](#subuploaderror)
 
@@ -26,6 +27,7 @@ from subwinder.exceptions import (
     SubDownloadError,
     SubHashError,
     SubLangError,
+    SubLibError,
     SubServerError,
     SubUploadError,
 )
@@ -82,6 +84,20 @@ from subwinder.lang import LangFormat, lang_longs
 
 # Raises a `SubLangError` since there was no matching language
 lang_2 = lang_longs.convert("Gibberish", LangFormat.LANG_2)
+```
+
+### `SubLibError`
+
+Raised whenever there is an error based around the use of the library. This is primarily caused by invalid parameters getting passed through (no matter how strict I make most things).
+
+```python
+from Subwinder.auth import AuthSubwinder
+
+
+with AuthSubwinder("<username>", "<password>", "<useragent>") as asw:
+    # Example: Raises a `SubLibError` when trying to update using an invalid
+    #          program name
+    asw.auto_update("Program that doesn't actually exist")
 ```
 
 ### `SubServerError`
