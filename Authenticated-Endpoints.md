@@ -14,11 +14,11 @@ from subwinder.auth import AuthSubwinder
     * [`.auto_update()`](#auto_updateprogram_name)
     * [`.download_subtitles()`](#download_subtitlesdownloads-download_dir-name_format)
     * [`.get_comments()`](#get_commentssearch_results)
-    * [`.guess_media()`](#guess_mediaqueries-ranking_func-rank_params)
+    * [`.guess_media()`](#guess_mediaqueries-ranking_func-rank_args-rank_kwargs)
     * [`.preview_subtitles`](#preview_subtitlesqueries)
     * [`.ping()`](#ping)
     * [`.report_movie()`](#report_moviesearch_result)
-    * [`.search_subtitles()`](#search_subtitlesqueries-ranking_func-rank_params)
+    * [`.search_subtitles()`](#search_subtitlesqueries-ranking_func-rank_args-rank_kwargs)
     * [`.suggest_media()`](#suggest_mediaquery)
     * [`.user_info()`](#user_info)
     * [`.vote()`](#votesearch_result-score)
@@ -133,15 +133,16 @@ for result, comments in zip(search_results, result_comments):
         print(f"{comment.author.name}: {comment.text}")
 ```
 
-### `.guess_media(queries, ranking_func, **rank_params)`
+### `.guess_media(queries, ranking_func, *rank_args, **rank_kwargs)`
 
 Tries to guess the movies or TV series that match the each of the `queries` strings.
 
 | Param | Type | Description |
 | :---: | :---: | :--- |
 | `queries` | `list<str>` | The list of strings to guess media for |
-| `ranking_func` | `function( results, query, **rank_params ) -> best_result` | (Default `subwinder.ranking._rank_guess_media`) The function used to pick the "best" media from the returned guesses. This function takes the response returned for each query in `queries` that is formatted [as specified here](https://trac.opensubtitles.org/projects/opensubtitles/wiki/XMLRPC#GuessMovieFromString) along with the original `query` string and any `**rank_params` passed in. The default just returns the one listed as `"BestGuess"`, but you can supply a custom function that follows this interface |
-| `**rank_params` | `kwargs` | The `kwargs` passed to `ranking_func` |
+| `ranking_func` | `function( results, query, *rank_args, **rank_kwargs ) -> best_result` | (Default `subwinder.ranking._rank_guess_media`) The function used to pick the "best" media from the returned guesses. This function takes the response returned for each query in `queries` that is formatted [as specified here](https://trac.opensubtitles.org/projects/opensubtitles/wiki/XMLRPC#GuessMovieFromString) along with the original `query` string and any `*rank_args` and `**rank_kwargs` passed in. The default just returns the one listed as `"BestGuess"`, but you can supply a custom function that follows this interface |
+| `**rank_args` | `args` | The `args` passed to `ranking_func` |
+| `**rank_kwargs` | `kwargs` | The `kwargs` passed to `ranking_func` |
 
 **Returns:** a list of either `MovieInfo` or `TvSeriesInfo` objects matching the guess for each query in `queries`.
 
@@ -200,15 +201,16 @@ This is used to hint to the API that the subtitles for this `SearchResult` are w
 asw.report_movie(search_result)
 ```
 
-### `.search_subtitles(queries, ranking_func, **rank_params)`
+### `.search_subtitles(queries, ranking_func, *rank_args, **rank_kwargs)`
 
 Searches for subtitles for each query in `queries`. The API also limits the number of `queries` allowed, but again this library automatically batches the requests for you.
 
 | Param | Type | Description |
 | :---: | :---: | :--- |
 | `queries` | `list<Media or MovieInfo or EpisodeInfo>` | The list of objects the you would like to search subtitles for |
-| `ranking_func` | `function( results, query, **rank_params ) -> best_result` | (Default `subwinder.ranking._rank_search_subtitles`) The function used to try and pick the best result of the results returned. This function takes the `results` returned by the API, the `query` that the results are returned for, and any `**rank_params` passed in to return the "best" pick |
-| `**rank_params` | `kwargs` | (Default `exclude_bad=True, sub_exts=None`) Passed to `ranking_func` by default the ranking function picks the result with the highest `"Score"`. If `exclude_bad` is `True` then it will skip any subtitles that are listed as bad. `sub_exts` can be used to pass in a list of accepted formats such as `["srt", "ssa"]` |
+| `ranking_func` | `function( results, query, *rank_args, **rank_kwargs ) -> best_result` | (Default `subwinder.ranking._rank_search_subtitles`) The function used to try and pick the best result of the results returned. This function takes the `results` returned by the API, the `query` that the results are returned for, and any `*rank_args` and `**rank_kwargs` passed in to return the "best" pick |
+| `**rank_args` | `args` | The `args` passed to the `ranking_func` |
+| `**rank_kwargs` | `kwargs` | (Default `exclude_bad=True, sub_exts=None`) Passed to `ranking_func` by default the ranking function picks the result with the highest `"Score"`. If `exclude_bad` is `True` then it will skip any subtitles that are listed as bad. `sub_exts` can be used to pass in a list of accepted formats such as `["srt", "ssa"]` |
 
 **Returns:** a list of either `SearchResult` or `None` representing the search result for each of the `queries`.
 
