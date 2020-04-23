@@ -39,6 +39,8 @@ The class that handles all authenticated functionality exposed by the opensubtit
 | `password` | `str` or `None` | (Default `None`) opensubtitles account password, can also also be set with the `OPEN_SUBTITLES_PASSWORD` env var |
 | `useragent` | `str` or `None` | (Default `None`) Program's useragent, can also be set with the `OPEN_SUBTITLES_USERAGENT` env var |
 
+**Returns:** `AuthSubWinder` object representing actions for the user matching the supplied credentials
+
 ```python
 with AuthSubwinder("<username>", "<password>", "<useragent>") as asw:
     ...
@@ -97,8 +99,8 @@ Download subtitles will download the subtitles for all the `downloads` either be
 
 | Param | Type | Description |
 | :---: | :---: | :--- |
-| `downloads`| `list< SearchResult >` | `SearchResult`s to download subtitles for |
-| `download_dir` | `str` or `None` | (Default `None`) The directory the subtitles are downloaded into. If `None` it will attempt to download next to the original `Media` file: however, some `SearchResult`s will not be associated to a media (`.media.dirname is None`) so this will raise a `SubDownloadError`. This can be fixed by either setting `download_dir` or by setting any missing `.media.dirname` |
+| `downloads`| `list<SearchResult>` | `SearchResult`s to download subtitles for |
+| `download_dir` | `str`, `pathlib.Path`, or `None` | (Default `None`) The directory the subtitles are downloaded into. If `None` it will attempt to download next to the original `Media` file: however, some `SearchResult`s will not be associated to a media (`.media.dirname is None`) so this will raise a `SubDownloadError`. This can be fixed by either setting `download_dir` or by setting any missing `.media.dirname` |
 | `name_format` | `str` | (Default `"{upload_filename}"`) is the format used to name the downloaded subtitles. It defaults to the uploaded filename for the subtitles: however, it gets `format`ed with possible values including `media_name` for the name of the `Media` without the file extension that was searched for (same situation as `download_dir`, may have to set `.media.filename`), `lang_2`, `lang_2`, `ext` for the extension, `upload_name`, `upload_filename`. A popular format would be `"{media_name}.{lang_3}.{ext}"` |
 
 **Returns:** the full filepaths of where subtitles were downloaded.
@@ -119,7 +121,7 @@ Get comments will get any of the comments people left on all the `search_results
 
 | Param | Type | Description |
 | :---: | :---: | :--- |
-| `search_results` | `list< SearchResult >` | List of `SearchResult`s to get comments for |
+| `search_results` | `list<SearchResult>` | List of `SearchResult`s to get comments for |
 
 
 **Returns:** a list of lists of `Comment`s (`list<list<Comment>>`) where each list is all the comments left on each `SearchResult`.

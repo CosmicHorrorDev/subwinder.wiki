@@ -13,7 +13,7 @@ This consists of the classes defined in the `subwinder.info`, `subwinder.media`,
     * [`MovieInfo`](#movieinfo-derived-from-mediainfo)
     * [`TvSeriesInfo`](#tvseriesinfo-derived-from-mediainfo)
     * [`EpisodeInfo`](#episodeinfo-derived-from-tvseriesinfo)
-        * [`.from_tv_series()`](#from_tv_seriestv_series-season-episode)
+        * [`EpisodeInfo.from_tv_series()`](#episodeinfofrom_tv_seriestv_series-season-episode)
     * [`DownloadInfo`](#downloadinfo)
     * [`ServerInfo`](#serverinfo)
     * [`SubtitlesInfo`](#subtitlesinfo)
@@ -21,7 +21,10 @@ This consists of the classes defined in the `subwinder.info`, `subwinder.media`,
     * [`Subtitles`](#subtitles)
     * [`Media`](#media)
         * [Initialization](#initialization)
-        * [`.from_file()`](#from_filefilepath)
+        * [`Media.from_file()`](#mediafrom_filefilepath)
+        * [`.set_filepath()`](#set_filepathfilepath)
+        * [`.set_filename()`](#set_filenamefilename)
+        * [`.set_dirname()`](#set_dirnamedirname)
 * [`subwinder.results` module](#subwinderresults-module)
     * [`SearchResult`](#searchresult)
 
@@ -108,8 +111,8 @@ This is the base class used for representing several kinds of media returned by 
 
 | Member | Type | Description |
 | :---: | :---: | :--- |
-| `dirname` | `str` | The optional directory of the original media searched for |
-| `filename` | `str` | The opitonal filename of the original media file searched for |
+| `dirname` | `pathlib.Path` | The optional directory of the original media searched for |
+| `filename` | `pathlib.Path` | The optional filename of the original media file searched for |
 | `imdbid` | `str` | The imdbid for the media |
 | `name` | `str` | The name of the media |
 | `year` | `int` | The year the media was released |
@@ -132,10 +135,11 @@ An episode belonging to a tv series, much like `TvSeriesInfo`, but with a season
 
 | Member | Type | Description |
 | :---: | :---: | :--- |
+| - | - | All members from `MediaInfo` |
 | `episode` | `int` | The episode number for this episode |
 | `season` | `int` | The season number for this episode |
 
-#### `.from_tv_series(tv_series, season, episode)`
+#### `EpisodeInfo.from_tv_series(tv_series, season, episode)`
 
 This `classmethod` provides the ability to create an `EpisodeInfo` from an existing `TvSeriesInfo`. This can be used when the API returns a `TvSeriesInfo` and you would like to use a method that requires a `EpisodeInfo` instead such as `AuthSubwinder`'s `search_subtitles` method. This information could be entered manually or found using something like a regex on the filename.
 
@@ -189,7 +193,7 @@ This class covers various information about a subtitle file.
 | `encoding` | `str` | The text encoding type of the subtitles file |
 | `ext` | `str` | The extension of the subtitles file |
 | `file_id` | `str` | The unique id for the subtitles file (not sure why this is separate from `id` |
-| `filename` | `str` | The uploaded filename given for the subtitles |
+| `filename` | `pathlib.Path` | The uploaded filename given for the subtitles |
 | `id` | `str` | The unique id for the subtitles |
 | `lang_2` | `str` | The subtitles' language in the 2 letter format |
 | `lang_3` | `str` | The subtitles' language in the 3 letter format |
@@ -219,8 +223,8 @@ This class is used to get the `special_hash` and filesize of a media file which 
 
 | Member | Type | Description |
 | :---: | :---: | :--- |
-| `dirname` | `str` or `None` | Optional directory of the local media file |
-| `filename` | `str` or `None` | Optional file name of the local media file |
+| `dirname` | `pathlib.Path` or `None` | (Default `None`) Optional directory of the local media file |
+| `filename` | `pathlib.Path` or `None` | (Default `None`) Optional file name of the local media file |
 | `hash` | `str` | The hexadecimal `special_hash` of the media |
 | `size` | `int` | The size of the media in bytes |
 
@@ -230,21 +234,91 @@ _Note: `hash` and `size` are just stored directly_
 
 | Param | Type | Description |
 | :---: | :---: | :--- |
-| `filepath` | `str` or `None` | (Default `None`) Optional path to the local media file |
+| `filepath` | `pathlib.Path` or `None` | (Default `None`) Optional path to the local media file |
 | `hash` | `str` | _Refer to member_ |
 | `size` | `int` | _Refer to member_ |
 
-#### `.from_file(filepath)`
+#### `Media.from_file(filepath)`
 
 This `classmethod` makes it easy to build a `Media` object directly from a local file using the file's `filepath`.
 
 
 | Param | Type | Description |
 | :---: | :---: | :--- |
-| `filepath` | `str` | Optional path to the local media file |
+| `filepath` | `str` or `pathlib.Path` | Path to the local media file |
+
+**Returns:** `Media` object representing the media at `filepath`
 
 ```python
-movie = Media.from_file("/path/to/move.mp4")
+from pathlib import Path
+
+movie = Media.from_file("/path/to/movie.mp4")
+episode = Media.from_file(Path("/path/to/episode.avi"))
+```
+
+#### `.set_filepath(filepath)`
+
+Sets the `filename` and `dirname` for the `Media`. Useful for when you can't initialize the `Media` using `.from_file(filepath)`, but you want to have subtitles downloaded using the directory and filename from `filepath`.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `filepath` | `str` or `pathlib.Path` | Path to associate this `Media` with |
+
+**Returns:** `None`
+
+```python
+from pathlib import Path
+
+# Assuming we have a `Media` with no `filename` and `dirname` info
+assert media.filename is None and media.dirname is None
+
+media.set_filepath("/path/to/movie.mkv")
+
+# Both `dirname` and `filename` are set now
+assert media.dirname == Path("/path/to")
+assert media.filename == Path("movie.mkv")
+```
+
+#### `.set_filename(filename)`
+
+Sets the `filename` for the `Media`. Like `.set_filepath(filepath)` this is useful when you can't initialize the `Media` with `.from_file(filepath)`, but you want the context of the `filename` when downloading the subtitles.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `filename` | `str` or `pathlib.Path` | Filename to associate this `Media` with |
+
+**Returns:** `None`
+
+```python
+from pathlib import Path
+
+# Assume there is currently no `filename` for `media`
+assert media.filename is None
+
+media.set_filename("episode.mp4")
+# Now `filename` is the `Path` for the given `filename`
+assert media.filename == Path("episode.mp4")
+```
+
+### `.set_dirname(dirname)`
+
+Sets the `dirname` for the `Media`. Like `.set_filepath(filepath)` this is useful when you can't initialize the `Media` with `.from_file(filepath)`, but you want to automatically save the subtitles for this `Media` in `dirname`.
+
+| Param | Type | Description |
+| :---: | :---: | :--- |
+| `dirname` | `str` or `pathlib.Path` | Directory to associate this `Media` with |
+
+**Returns:** `None`
+
+```python
+from pathlib import Path
+
+# Assume there is currenly no `dirname` for `media`
+assert media.dirname is None
+
+media.set_dirname("/some/given/path")
+# Now `dirname` is the `Path` for the given directory
+assert media.dirname == Path("/some/given/path")
 ```
 
 ---
